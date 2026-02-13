@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin AURA</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-spray-can"></i>
+        <h1>AURA PERFUMS</h1>
+      </div>
+      <div class="status">
+        <span>Dernière mise à jour :</span>
+        <span id="last-update">-</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2><i class="fas fa-tint"></i> Niveaux de Parfum</h2>
+      <div class="gauge-grid">
+        <div class="gauge">
+          <div class="alert" id="alert1"></div>
+          <div class="gauge-label">Parfum 1</div>
+          <div class="gauge-bar">
+            <div class="gauge-fill" id="fill1" style="width: 50%"></div>
+          </div>
+          <div class="gauge-value" id="val1">50%</div>
+        </div>
+        <div class="gauge">
+          <div class="alert" id="alert2"></div>
+          <div class="gauge-label">Parfum 2</div>
+          <div class="gauge-bar">
+            <div class="gauge-fill" id="fill2" style="width: 50%"></div>
+          </div>
+          <div class="gauge-value" id="val2">50%</div>
+        </div>
+        <div class="gauge">
+          <div class="alert" id="alert3"></div>
+          <div class="gauge-label">Parfum 3</div>
+          <div class="gauge-bar">
+            <div class="gauge-fill" id="fill3" style="width: 50%"></div>
+          </div>
+          <div class="gauge-value" id="val3">50%</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><i class="fas fa-coins"></i> État de la Caisse</h2>
+      <div class="coins">
+        <div class="coin-row">
+          <span>0.5 DT</span>
+          <strong id="c-05">0</strong>
+        </div>
+        <div class="coin-row">
+          <span>1 DT</span>
+          <strong id="c-1">0</strong>
+        </div>
+        <div class="coin-row">
+          <span>2 DT</span>
+          <strong id="c-2">0</strong>
+        </div>
+        <div class="coin-row total">
+          <span>Recette totale</span>
+          <strong id="total">0.00 DT</strong>
+        </div>
+      </div>
+    </section>
+
+    <div class="action-card">
+      <button id="reset-btn" class="btn-reset">
+        <i class="fas fa-sync-alt"></i> Réinitialiser la caisse
+      </button>
+      
+      <!-- Popup inline -->
+      <div class="reset-confirm" id="reset-confirm">
+        <div class="confirm-header">
+          <i class="fas fa-exclamation-triangle"></i>
+          <strong>Confirmation</strong>
+        </div>
+        <p>Êtes-vous sûr de vouloir réinitialiser la caisse ?<br>Cette action est irréversible.</p>
+        <div class="confirm-buttons">
+          <button id="btn-cancel" class="btn btn-outline">Annuler</button>
+          <button id="btn-confirm" class="btn btn-danger">Oui, réinitialiser</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

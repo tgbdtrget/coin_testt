@@ -1,0 +1,274 @@
+:root {
+  --primary: #4361ee;
+  --success: #06d6a0;
+  --warning: #ffd166;
+  --danger: #ef476f;
+  --dark: #1a1a2e;
+  --light: #f8f9fa;
+  --gray: #6c757d;
+  --border: #e0e0e0;
+  --radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #f8f9fc;
+  color: var(--dark);
+  padding: 20px;
+}
+
+.app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, var(--primary), #2575fc);
+  color: white;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo h1 {
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+
+.status {
+  text-align: right;
+  font-size: 0.9rem;
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gauge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gauge {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.gauge-label {
+  font-size: 0.95rem;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+
+.gauge-bar {
+  height: 10px;
+  background: #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s ease, background 0.5s ease;
+}
+
+.gauge-value {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: 8px;
+  color: var(--primary);
+}
+
+/* Couleurs des jauges */
+.gauge-fill.low { background: var(--danger); }
+.gauge-fill.medium { background: var(--warning); }
+.gauge-fill.high { background: var(--success); }
+
+/* Alertes */
+.alert {
+  min-height: 24px;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.alert.low {
+  color: var(--danger);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.coins {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.coin-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.coin-row:last-child {
+  border-bottom: none;
+  padding-top: 12px;
+  grid-column: span 2;
+}
+
+.coin-row.total {
+  font-weight: 600;
+  color: var(--danger);
+  text-align: right;
+}
+
+.coin-row span {
+  color: var(--gray);
+}
+
+.coin-row strong {
+  font-weight: 600;
+}
+
+.action-card {
+  text-align: center;
+  position: relative;
+}
+
+.btn-reset {
+  background: var(--danger);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.3s;
+}
+
+.btn-reset:hover {
+  background: #d6284e;
+}
+
+/* Popup inline */
+.reset-confirm {
+  display: none;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.confirm-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.confirm-header i {
+  font-size: 1.1rem;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gray);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+@media (max-width: 500px) {
+  .header {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .gauge-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+
+  .gauge {
+    padding: 12px 8px;
+    font-size: 0.85rem;
+  }
+
+  .coins {
+    grid-template-columns: 1fr;
+  }
+
+  .coin-row.total {
+    grid-column: span 1;
+    text-align: left;
+  }
+}
